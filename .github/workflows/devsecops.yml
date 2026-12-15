@@ -24,3 +24,17 @@ jobs:
         with:
           dockerfile: Dockerfile
           failure-threshold: warning
+
+  sonarqube:
+    name: Code Scan (SonarQube)
+    needs: hadolint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: -Dsonar.qualitygate.wait=true
